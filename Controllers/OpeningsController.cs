@@ -32,10 +32,20 @@ namespace ChessOpenings.Controllers
             return View();
         }
 
-        // POST: Openings/ShowSearchResults
-        public async Task<IActionResult> ShowSearchResults(String SearchPhrase)
+        // GET: Openings/ShowSearchResults
+        public async Task<IActionResult> ShowSearchResults(string? SearchPhrase)
         {
-            return View("Index", await _context.Opening.Where( o => o.OpeningName.Contains(SearchPhrase) ).ToListAsync());
+            if (string.IsNullOrWhiteSpace(SearchPhrase))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var phrase = SearchPhrase.Trim().ToLower();
+            ViewData["SearchPhrase"] = SearchPhrase.Trim();
+            var results = await _context.Opening
+                .Where(o => o.OpeningName.ToLower().Contains(phrase))
+                .ToListAsync();
+            return View("Index", results);
         }
 
         // GET: Openings/Details/5
