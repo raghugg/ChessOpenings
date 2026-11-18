@@ -23,7 +23,7 @@ namespace ChessOpenings.Controllers
         // GET: Openings
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Opening.ToListAsync());
+            return View(await _context.Opening.OrderBy(o => o.OpeningName).ToListAsync());
         }
 
         // GET: Openings/ShowSearchForm
@@ -44,6 +44,7 @@ namespace ChessOpenings.Controllers
             ViewData["SearchPhrase"] = SearchPhrase.Trim();
             var results = await _context.Opening
                 .Where(o => o.OpeningName.ToLower().Contains(phrase))
+                .OrderBy(o => o.OpeningName)
                 .ToListAsync();
             return View("Index", results);
         }
