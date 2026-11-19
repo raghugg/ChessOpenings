@@ -16,6 +16,8 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+SeedData.Initialize(app.Services);
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
