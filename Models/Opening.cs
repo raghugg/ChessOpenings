@@ -16,6 +16,10 @@ namespace ChessOpenings.Models
         [Display(Name = "ECO")]
         public string? EcoCode { get; set; }
 
+        [StringLength(1000)]
+        [DataType(DataType.MultilineText)]
+        public string? Description { get; set; }
+
         [Required]
         [Display(Name = "PGN")]
         public string OpeningPGN { get; set; } = string.Empty;

@@ -23,6 +23,10 @@ namespace ChessOpenings.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("EcoCode")
                         .HasMaxLength(3)
                         .HasColumnType("TEXT");
