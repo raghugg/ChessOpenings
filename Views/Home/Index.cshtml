@@ -5,4 +5,9 @@
 <div class="text-center">
     <h1 class="display-4">Chess Openings Application</h1>
     <p>Welcome to the Chess Openings Application.</p>
+    <p class="lead">There are currently <strong>@ViewData["OpeningCount"]</strong> openings in the database.</p>
+    <p>
+        <a class="btn btn-primary" asp-controller="Openings" asp-action="Index">Browse Openings</a>
+        <a class="btn btn-outline-secondary" asp-controller="Openings" asp-action="ShowSearchForm">Search</a>
+    </p>
 </div>
