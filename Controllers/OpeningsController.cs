@@ -27,6 +27,7 @@ namespace ChessOpenings.Controllers
         {
             var total = await _context.Opening.CountAsync();
             var totalPages = (int)Math.Ceiling(total / (double)PageSize);
+            page = Math.Clamp(page, 1, Math.Max(totalPages, 1));
 
             ViewData["Page"] = page;
             ViewData["TotalPages"] = totalPages;
