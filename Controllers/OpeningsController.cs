@@ -13,6 +13,8 @@ namespace ChessOpenings.Controllers
 {
     public class OpeningsController : Controller
     {
+        private const int PageSize = 10;
+
         private readonly ApplicationDbContext _context;
 
         public OpeningsController(ApplicationDbContext context)
@@ -21,9 +23,20 @@ namespace ChessOpenings.Controllers
         }
 
         // GET: Openings
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
-            return View(await _context.Opening.OrderBy(o => o.OpeningName).ToListAsync());
+            var total = await _context.Opening.CountAsync();
+            var totalPages = (int)Math.Ceiling(total / (double)PageSize);
+
+            ViewData["Page"] = page;
+            ViewData["TotalPages"] = totalPages;
+
+            var openings = await _context.Opening
+                .OrderBy(o => o.OpeningName)
+                .Skip((page - 1) * PageSize)
+                .Take(PageSize)
+                .ToListAsync();
+            return View(openings);
         }
 
         // GET: Openings/ShowSearchForm
