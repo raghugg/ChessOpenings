@@ -1,10 +1,10 @@
 @model IEnumerable<ChessOpenings.Models.Opening>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = ViewData["SearchPhrase"] != null ? "Search Results" : "Openings";
 }
 
-<h1>Index</h1>
+<h1>@ViewData["Title"]</h1>
 
 @if (User.Identity?.IsAuthenticated == true)
 {

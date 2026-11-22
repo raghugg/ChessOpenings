@@ -1,10 +1,10 @@
 @model ChessOpenings.Models.Opening
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = Model.OpeningName;
 }
 
-<h1>Details</h1>
+<h1>@Model.OpeningName</h1>
 
 <div>
     <h4>Opening</h4>
