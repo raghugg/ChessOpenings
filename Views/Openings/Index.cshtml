@@ -12,6 +12,17 @@
         <a asp-action="Create">Create New</a>
     </p>
 }
+@if (ViewData["SearchPhrase"] != null)
+{
+    <p>Showing results for "<strong>@ViewData["SearchPhrase"]</strong>". <a asp-action="ShowSearchForm">New search</a></p>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No openings found.</div>
+}
+else
+{
 <table class="table">
     <thead>
         <tr>
@@ -49,6 +60,7 @@
 }
     </tbody>
 </table>
+}
 
 @if (ViewData["TotalPages"] is int totalPages && totalPages > 1)
 {
