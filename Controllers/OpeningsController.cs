@@ -57,7 +57,8 @@ namespace ChessOpenings.Controllers
             var phrase = SearchPhrase.Trim().ToLower();
             ViewData["SearchPhrase"] = SearchPhrase.Trim();
             var results = await _context.Opening
-                .Where(o => o.OpeningName.ToLower().Contains(phrase))
+                .Where(o => o.OpeningName.ToLower().Contains(phrase)
+                    || (o.EcoCode != null && o.EcoCode.ToLower() == phrase))
                 .OrderBy(o => o.OpeningName)
                 .ToListAsync();
             return View("Index", results);
