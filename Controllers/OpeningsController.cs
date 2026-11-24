@@ -95,7 +95,7 @@ namespace ChessOpenings.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,OpeningName,EcoCode,Description,OpeningPGN")] Opening opening)
+        public async Task<IActionResult> Create([Bind("Id,OpeningName,EcoCode,Category,Description,OpeningPGN")] Opening opening)
         {
             if (ModelState.IsValid)
             {
@@ -129,7 +129,7 @@ namespace ChessOpenings.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,OpeningName,EcoCode,Description,OpeningPGN")] Opening opening)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,OpeningName,EcoCode,Category,Description,OpeningPGN")] Opening opening)
         {
             if (id != opening.Id)
             {

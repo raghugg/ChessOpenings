@@ -16,6 +16,8 @@ namespace ChessOpenings.Models
         [Display(Name = "ECO")]
         public string? EcoCode { get; set; }
 
+        public OpeningCategory? Category { get; set; }
+
         [StringLength(1000)]
         [DataType(DataType.MultilineText)]
         public string? Description { get; set; }
