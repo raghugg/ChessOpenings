@@ -23,16 +23,23 @@ namespace ChessOpenings.Controllers
         }
 
         // GET: Openings
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(OpeningCategory? category, int page = 1)
         {
-            var total = await _context.Opening.CountAsync();
+            var query = _context.Opening.AsQueryable();
+            if (category != null)
+            {
+                query = query.Where(o => o.Category == category);
+            }
+
+            var total = await query.CountAsync();
             var totalPages = (int)Math.Ceiling(total / (double)PageSize);
             page = Math.Clamp(page, 1, Math.Max(totalPages, 1));
 
             ViewData["Page"] = page;
             ViewData["TotalPages"] = totalPages;
+            ViewData["Category"] = category;
 
-            var openings = await _context.Opening
+            var openings = await query
                 .OrderBy(o => o.OpeningName)
                 .Skip((page - 1) * PageSize)
                 .Take(PageSize)
