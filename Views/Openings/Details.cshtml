@@ -38,7 +38,8 @@
             @Html.DisplayNameFor(model => model.OpeningPGN)
         </dt>
         <dd class = "col-sm-10">
-            <pre class="pgn">@Model.OpeningPGN</pre>
+            <pre class="pgn" id="pgn-text">@Model.OpeningPGN</pre>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-target="#pgn-text">Copy PGN</button>
         </dd>
     </dl>
 </div>
