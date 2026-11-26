@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ChessOpenings.Validation;
 
 namespace ChessOpenings.Models
 {
@@ -23,6 +24,7 @@ namespace ChessOpenings.Models
         public string? Description { get; set; }
 
         [Required]
+        [PgnMoves]
         [Display(Name = "PGN")]
         public string OpeningPGN { get; set; } = string.Empty;
 
