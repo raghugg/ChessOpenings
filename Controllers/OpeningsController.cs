@@ -71,6 +71,22 @@ namespace ChessOpenings.Controllers
             return View("Index", results);
         }
 
+        // GET: Openings/Random
+        public async Task<IActionResult> Random()
+        {
+            var count = await _context.Opening.CountAsync();
+            if (count == 0)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var opening = await _context.Opening
+                .OrderBy(o => o.Id)
+                .Skip(System.Random.Shared.Next(count))
+                .FirstAsync();
+            return RedirectToAction(nameof(Details), new { id = opening.Id });
+        }
+
         // GET: Openings/Details/5
         public async Task<IActionResult> Details(int? id)
         {
