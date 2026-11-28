@@ -38,3 +38,16 @@ body {
   padding: 0.75rem;
   white-space: pre-wrap;
 }
+
+.table thead th {
+  border-bottom-width: 2px;
+  white-space: nowrap;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f3f5;
+}
+
+.footer a {
+  color: inherit;
+}
