@@ -1,6 +1,14 @@
 # ChessOpenings
 A chess openings database app built with ASP.NET Core MVC (C#, .NET, ASP.NET)
 
+## Features
+- Browse openings with pagination and filter by category (Open, Semi-Open, Closed, Semi-Closed, Flank)
+- Search by opening name or ECO code, including a quick search box in the navbar
+- Opening details with formatted PGN and a copy-to-clipboard button
+- Random opening page
+- Create, edit, and delete openings (requires login via ASP.NET Core Identity)
+- Basic validation for ECO codes and PGN movetext
+
 ## Getting Started
 
 ### Prerequisites
