@@ -36,6 +36,10 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Openings" asp-action="Random">Random</a>
                         </li>
                     </ul>
+                    <form class="d-flex me-2" asp-area="" asp-controller="Openings" asp-action="ShowSearchResults" method="get" role="search">
+                        <input class="form-control form-control-sm me-1" type="search" name="SearchPhrase" placeholder="Search openings" aria-label="Search openings" />
+                        <button class="btn btn-sm btn-outline-primary" type="submit">Go</button>
+                    </form>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
