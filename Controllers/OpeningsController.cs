@@ -1,13 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using ChessOpenings.Data;
 using ChessOpenings.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace ChessOpenings.Controllers
 {
@@ -48,7 +43,7 @@ namespace ChessOpenings.Controllers
         }
 
         // GET: Openings/ShowSearchForm
-        public async Task<IActionResult> ShowSearchForm()
+        public IActionResult ShowSearchForm()
         {
             return View();
         }
@@ -217,9 +212,6 @@ namespace ChessOpenings.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool OpeningExists(int id)
-        {
-            return _context.Opening.Any(e => e.Id == id);
-        }
+        private bool OpeningExists(int id) => _context.Opening.Any(e => e.Id == id);
     }
 }
