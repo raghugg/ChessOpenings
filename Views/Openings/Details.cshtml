@@ -43,7 +43,11 @@
         </dd>
     </dl>
 </div>
-<div id="board" class="mb-4" style="width: 360px; max-width: 100%;"></div>
+<div id="board" style="width: 360px; max-width: 100%;"></div>
+<div class="mt-2 mb-4">
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="step(-1)">&lsaquo; Back</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="step(1)">Forward &rsaquo;</button>
+</div>
 <div>
     @if (User.Identity?.IsAuthenticated == true)
     {
@@ -59,9 +63,17 @@
     <script>
         var game = new Chess();
         game.load_pgn(@Json.Serialize(Model.OpeningPGN));
-        Chessboard("board", {
+        var moves = game.history();
+        var ply = moves.length;
+        var board = Chessboard("board", {
             position: game.fen(),
             pieceTheme: "https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png"
         });
+
+        function step(dir) {
+            if (dir < 0 && ply > 0) { game.undo(); ply--; }
+            if (dir > 0 && ply < moves.length) { game.move(moves[ply]); ply++; }
+            board.position(game.fen());
+        }
     </script>
 }
